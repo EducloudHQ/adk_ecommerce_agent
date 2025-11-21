@@ -18,10 +18,10 @@ APP_NAME = "ECOMMERCE_AGENT_API"
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 
 app = BedrockAgentCoreApp()
-CLIENT_ID = "4rohvoc7a77gt226p1unoo47am"
-CLIENT_SECRET = "1v7p5c6il5r120iuitrv6n98fha6jgo8c299vc4pkdltt5h4jhc6"
-TOKEN_URL = "https://agentcore-ef12015e.auth.us-east-1.amazoncognito.com/oauth2/token"
-MCP_GATEWAY_URL = "https://lambdamcpgateway-zyoixggr1u.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp"
+CLIENT_ID = <CLIENT_ID>
+CLIENT_SECRET = <CLIENT_SECRET>
+TOKEN_URL = <TOKEN_URL>
+MCP_GATEWAY_URL = <MCP_GATEWAY_URL>
 
 
 def fetch_access_token(client_id, client_secret, token_url):
@@ -32,7 +32,7 @@ def fetch_access_token(client_id, client_secret, token_url):
             client_id=client_id, client_secret=client_secret),
         headers={'Content-Type': 'application/x-www-form-urlencoded'}
     )
-    response.raise_for_status()  # Will raise an error for bad responses
+    response.raise_for_status()
     return response.json()['access_token']
 
 
@@ -92,7 +92,7 @@ async def call_agent_async(query, user_id, session_id):
 async def agent_invocation(payload, context):
     return await call_agent_async(
         payload.get("prompt", "what is Bedrock Agentcore Runtime?"),
-        payload.get("user_id", "user1234"),
+        payload.get("user_id", "educloud academy"),
         context.session_id
     )
 

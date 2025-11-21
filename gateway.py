@@ -18,7 +18,7 @@ def main():
 
     # create cognito authorizer
     cognito_response = client.create_oauth_authorizer_with_cognito("LambdaGatewayAuth")
-    print(" cognito response", cognito_response["authorizer_config"])
+    print("cognito response", cognito_response["authorizer_config"])
 
     # create the gateway
     gateway = client.create_mcp_gateway(
